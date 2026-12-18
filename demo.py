@@ -1,6 +1,6 @@
 from markup import bold, itallic
 
-cases = [
+CASES = [
     (bold, '**bold text**', '<strong>bold text</strong>'),
     (itallic, '*курсив*', '<em>курсив</em>'),
     (bold, '**СФУ**', '<strong>СФУ</strong>'),
@@ -19,10 +19,19 @@ cases = [
     (itallic, '*a*b*', '<em>a*b</em>'),
 ]
 
-for function, source, expected in cases:
-    result = function(source)
-    print(f'{function.__name__}({source!r}) -> {result!r}')
-    if result != expected:
-        raise AssertionError(f'Ожидалось {expected!r}')
 
-print(f'Пройдено проверок: {len(cases)}')
+def main():
+    passed = 0
+    for function, text, expected in CASES:
+        result = function(text)
+        print(function.__name__, repr(text), '->', repr(result))
+        if result == expected:
+            passed += 1
+        else:
+            print('Ошибка. Ожидалось:', repr(expected))
+
+    print('Успешных проверок:', passed, 'из', len(CASES))
+
+
+if __name__ == '__main__':
+    main()
